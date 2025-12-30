@@ -1,0 +1,19 @@
+services:
+  - type: worker
+    name: slack-trello-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python slack_bot.py
+    envVars:
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_APP_TOKEN
+        sync: false
+      - key: TRELLO_API_KEY
+        sync: false
+      - key: TRELLO_TOKEN
+        sync: false
+      - key: TRELLO_BOARD_ID
+        sync: false
+      - key: TRELLO_LIST_ID
+        sync: false
